@@ -6,8 +6,17 @@ pipeline {
   stages {
     stage('Build') {
       steps {
-        sh 'echo building'
+        sh 'echo building stage'
+      }
+    }
+    stage('cat readme') {
+      when {
+        branch "fix-*"
+      }
+      steps {
+        sh "cat README.md"
       }
     }
   }
+  
 }
