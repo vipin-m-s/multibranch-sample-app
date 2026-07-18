@@ -9,13 +9,14 @@ pipeline {
         sh './gradlew clean check --no-daemon'
       }
     }
-  }
-  post {
-    always {
-        junit(
-          allowEmptyResults: true, 
-          testResults: '**/build/test-results/test/*.xml'
-        )
+    stage('cat readme') {
+      when {
+        branch "fix-*"
+      }
+      steps {
+        sh "cat README.md"
+      }
     }
   }
+  
 }
